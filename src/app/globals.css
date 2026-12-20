@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --pastel-pink: #ffd6e5;
+  --baby-pink: #f8bfd4;
+  --pure-white: #ffffff;
+  --blush-pink: #fff0f5;
+  --rose-pink: #e98baf;
+  --berry-ink: #5a293e;
+  --muted-rose: #8b556b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fff0f5;
+    color: var(--berry-ink);
+    font-family: "Quicksand", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255, 214, 229, 0.72) 0%, transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(248, 191, 212, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.95) 0%, transparent 60%),
+      radial-gradient(circle at 18% 82%, rgba(233, 139, 175, 0.25) 0%, transparent 45%),
+      linear-gradient(180deg, #fff0f5 0%, #ffffff 42%, #ffd6e5 82%, #fff0f5 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--berry-ink);
+  }
+}
+
+.font-cursive {
+  font-family: "Great Vibes", cursive;
+}
+
+.font-handwritten {
+  font-family: "Caveat", cursive;
+}
+
+.font-body {
+  font-family: "Quicksand", system-ui, -apple-system, sans-serif;
+}
+
+/* Soft glassmorphism card */
+.glass-pink {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 12px 36px -8px rgba(233, 139, 175, 0.24),
+    0 2px 10px -2px rgba(248, 191, 212, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-blush {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 240, 245, 0.75) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(248, 191, 212, 0.65);
+  box-shadow: 0 16px 40px -12px rgba(233, 139, 175, 0.26);
+}
+
+/* Polaroid card frame */
+.polaroid-frame {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px 12px 20px 12px;
+  border: 1px solid rgba(248, 191, 212, 0.55);
+  box-shadow:
+    0 14px 30px -10px rgba(233, 139, 175, 0.34),
+    0 4px 12px -2px rgba(90, 41, 62, 0.06);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.polaroid-frame:hover {
+  box-shadow:
+    0 22px 44px -10px rgba(233, 139, 175, 0.48),
+    0 8px 18px -4px rgba(90, 41, 62, 0.08);
+}
+
+/* Handwritten lined stationery paper */
+.letter-paper {
+  background-color: #fffafd;
+  background-image:
+    linear-gradient(90deg, transparent 38px, rgba(248, 191, 212, 0.45) 38px, rgba(248, 191, 212, 0.45) 40px, transparent 40px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(255, 214, 229, 0.65) 31px,
+      rgba(255, 214, 229, 0.65) 32px
+    );
+  box-shadow:
+    0 20px 50px -15px rgba(233, 139, 175, 0.35),
+    inset 0 0 30px rgba(255, 240, 245, 0.7);
+}
+
+/* Washi tape effect */
+.washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 214, 229, 0.78) 0%,
+    rgba(248, 191, 212, 0.88) 50%,
+    rgba(255, 214, 229, 0.78) 100%
+  );
+  box-shadow: 0 2px 6px rgba(233, 139, 175, 0.2);
+  backdrop-filter: blur(2px);
+}
+
+/* Custom pink scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff0f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f8bfd4, #e98baf);
+  border-radius: 9999px;
+  border: 2px solid #fff0f5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e98baf;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+@keyframes flutterWing {
+  0%,
+  100% {
+    transform: scaleX(1) translateY(0px);
+  }
+  50% {
+    transform: scaleX(0.68) translateY(-4px);
+  }
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-flutter {
+  animation: flutterWing 0.9s ease-in-out infinite;
+}
+
+.animate-gentle-pulse {
+  animation: gentlePulse 2.8s ease-in-out infinite;
+}
