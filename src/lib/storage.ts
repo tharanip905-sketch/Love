@@ -137,8 +137,8 @@ export async function loadScrapbookData(): Promise<ScrapbookDataState> {
       ? { ...DEFAULT_SETTINGS, ...settingsArr[0], localeVersion: settingsArr[0].localeVersion }
       : DEFAULT_SETTINGS;
 
-    // Upgrade built-in text items to Tanglish once while preserving user-added custom items
-    if (currentSettings.localeVersion !== "tanglish-v1") {
+    // Upgrade built-in text items to latest Tanglish edition while preserving user-added custom items
+    if (currentSettings.localeVersion !== "tanglish-v2") {
       const favMap = new Map(photos.map((p) => [p.id, p.isFavorite]));
       const refreshedDefaults = DEFAULT_PHOTOS.map((p) => ({
         ...p,
@@ -151,7 +151,7 @@ export async function loadScrapbookData(): Promise<ScrapbookDataState> {
       const upgradedSettings: ScrapbookSettings = {
         ...currentSettings,
         secretHint: DEFAULT_SETTINGS.secretHint,
-        localeVersion: "tanglish-v1",
+        localeVersion: "tanglish-v2",
       };
 
       const upgraded: ScrapbookDataState = {

@@ -29,7 +29,6 @@ import { FloatingAtmosphere } from "@/components/Decorations";
 import { LoadingCurtain } from "@/components/LoadingCurtain";
 import { Navbar } from "@/components/Navbar";
 import { WelcomeHero } from "@/components/WelcomeHero";
-import { MemorySlideshow } from "@/components/MemorySlideshow";
 import { BirthdayWishesSection } from "@/components/BirthdayWishesSection";
 import { OurMemoriesSection } from "@/components/OurMemoriesSection";
 import { PhotoModals } from "@/components/PhotoModals";
@@ -174,11 +173,6 @@ export default function HomePage() {
       <WelcomeHero
         featuredPhotos={data.photos}
         onExplore={() => scrollToSection("memories")}
-      />
-
-      <MemorySlideshow
-        photos={data.photos}
-        onSelectPhoto={(photo) => setSelectedPhoto(photo)}
       />
 
       <BirthdayWishesSection

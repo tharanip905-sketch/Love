@@ -230,10 +230,10 @@ export function BirthdayWishesSection({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <h3 className="font-cursive text-4xl text-white">
-                Nee Yen Best &amp; Birthday Wishes 💜
+                Important Notes, Wishes &amp; Nee Yen Best 💜
               </h3>
               <p className="text-xs sm:text-sm text-[#D8C5F2]">
-                Edhavadhu card-a touch panni sparkle pannu, illana Healer-ku pudhusa oru birthday wish ezhudhi save pannu!
+                Edhavadhu card-a touch panni sparkle pannu, illana Healer-ku pudhusa oru important note / wish ezhudhi save pannu!
               </p>
             </div>
             <button

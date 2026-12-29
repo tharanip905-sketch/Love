@@ -86,9 +86,9 @@ export function LoveLettersSection({
     <section id="letters" className="py-20 px-4 sm:px-6 relative z-20">
       <div className="max-w-6xl mx-auto">
         <RibbonSectionHeader
-          eyebrow="Anbu Kadithangal"
+          eyebrow="Important Notes & Anbu Kadithangal"
           title="Velvet Ribbon-la Kattiya Kaditham"
-          subtitle="Envelope-a click panni seal-a odachu kaiyeluthu kadithatha padi, illana unnoda sondha message ezhudhi edit pannu."
+          subtitle="Envelope-a click panni seal-a odachu important notes & kaiyeluthu kadithatha padi, illana pudhusa ezhudhi edit pannu."
         />
 
         <div className="flex justify-center mb-12">

@@ -313,8 +313,36 @@ export const BIRTHDAY_HEALER_LETTER: LoveLetter = {
     "Anbu Healer-ku,\n\nIniya Pirandhanaal Vaazhthukkal! Nee dhan ellathulayum romba best—unnoda nalla manasu, unnoda sirippu, apram ovvoru nimishathaiyum nee amaithiyaavum azhagaavum maathura vidham ellame romba special.\n\nIndha ninaivugal ellam thirumba paakkum podhu, unna madhiri oruthar vaazhkaila irukkuradhu evlo periya varam nu puriyudhu. Innaikku muzhukka unnoda anbu, sandhosham, apram kanavugal ellathaiyum kondadrom.\n\nIndha pudhu varusham unakku neraiya magizhchi, iniya payanangal, azhagana sunset-gal, apram nee manasula nenaikira ellame kidaikkanum nu vaazhthuren. Happiest Birthday, Healer! 🎂💜✨",
 };
 
+export const IMPORTANT_PROMISE_LETTER: LoveLetter = {
+  id: "letter-important-promise",
+  title: "Endrum Unnodu — Trust Me 💜",
+  from: "Unmaiyaana vaakkurudhiyudan",
+  to: "Healer",
+  date: "Important Note 🤍",
+  sealEmoji: "💜",
+  preview:
+    "Indha year unkooda irukkura maari, I'm always there in your upcoming days—trust me...",
+  message:
+    "Anbu Healer-ku,\n\nIdhu ennoda romba mukkiyamana note—indha varusham muzhukka naan unnodu irukkura maariye, unnoda varappora ellam naatkalulayum I'm always there for you. Trust me.\n\nNaatkal maari pogalam, kaalangal odalam, neraiya pudhu padigal vaazhkaila varalam—aana eppovume unakku pinnadiyum pakkathulayum nikkira oru aal naan iruppen. Unnoda sandhoshatha onna kondada, unnoda kashtatha koraikka, apram nee oru naalum thaniya illa nu ninaikka vaikka naan eppovum unnodu iruppen.\n\nEdhu nadandhaalum bayapadadha—upcoming days ellam namma onna dhan paaka porom. Trust me, always. 💜✨",
+};
+
+export const IMPORTANT_ALWAYS_LETTER: LoveLetter = {
+  id: "letter-important-always",
+  title: "Thaniyaa Feel Pannaadha 🤍",
+  from: "Eppovum unnoda pakkathula",
+  to: "My Best Person, Healer",
+  date: "Important Note ✨",
+  sealEmoji: "🤍",
+  preview:
+    "Eppovavadhu ulagam amaithiya illa barama therinjaalum, naan oru message doorathula iruppen...",
+  message:
+    "Ennoda special Healer,\n\nSila neram vaazhkaiyil ellathaiyum thaniya sumakka vendiyirukku nu thonalam—aana nee eppovume apdi ninaikka koodadhu. Nalladhu nadakkum podhum, manasu konjam sornthu pogum podhum, unnoda kurala ketka naan eppovum ready-aa iruppen.\n\nIndha year mattum illa—varappora ellaa varushamum unnoda sirippa paathuka, unnoda kanavugalukku support panna, apram indha kutty ulagatha innum azhaga maatha naan unnodu iruppen.\n\nIdha eppovume marakkaadha. You are never alone. 🤍🎀",
+};
+
 export const DEFAULT_LETTERS: LoveLetter[] = [
   BIRTHDAY_HEALER_LETTER,
+  IMPORTANT_PROMISE_LETTER,
+  IMPORTANT_ALWAYS_LETTER,
   {
     id: "letter-1",
     title: "Manasu Kashtama Irukkum Naatkalukku",
@@ -422,6 +450,33 @@ export const DEFAULT_WISHES: BirthdayWish[] = [
     emoji: "🎀",
     createdAt: "Birthday Vaazhthu",
   },
+  {
+    id: "wish-7",
+    author: "Unmaiyaana Promise",
+    title: "Endha Year Maariye Eppovum 💜",
+    message:
+      "Indha year unkooda irukkura maari, I'm always there in your upcoming days—trust me! Eppovum kai vidama unnodu iruppen.",
+    emoji: "🤍",
+    createdAt: "Important Note",
+  },
+  {
+    id: "wish-8",
+    author: "Unnoda Pakkathula",
+    title: "Ellaa Kaalathulayum Unnodu",
+    message:
+      "Sandhosham-aa irundhaalum sari, manasu kashtama irundhaalum sari—unnoda pakkathula nikkura mudhal aal naana dhan iruppen, Healer.",
+    emoji: "🕊️",
+    createdAt: "Important Note",
+  },
+  {
+    id: "wish-9",
+    author: "Forever Support",
+    title: "Unnoda Kanavugal Niraivera",
+    message:
+      "Varappora ovvoru naalum, ovvoru varushamum nee vetri perum podhu pakkathula ninnu sirikka naan eppovum iruppen. Trust me!",
+    emoji: "🌙",
+    createdAt: "Important Note",
+  },
 ];
 
 export const DEFAULT_SETTINGS: ScrapbookSettings = {
@@ -431,5 +486,5 @@ export const DEFAULT_SETTINGS: ScrapbookSettings = {
     "Ellaa ninaivaiyum velicham aakkura 4-ezhuthu vaarthai podu (hint: love)",
   isSecretUnlocked: false,
   floatingAnimations: true,
-  localeVersion: "tanglish-v1",
+  localeVersion: "tanglish-v2",
 };
