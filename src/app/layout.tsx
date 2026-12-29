@@ -10,9 +10,9 @@ import "@fontsource/quicksand/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "My Little World 🎀 — Digital Scrapbook & Memories",
+  title: "Happiest Birthday Healer 🎂 — Ninaivugal & Wishes",
   description:
-    "A dreamy pink-and-white personal memories scrapbook filled with Polaroids, timelines, love letters, music, and cherished moments.",
+    "Happiest Birthday Healer! Dark purple & white-la alagana Polaroids, birthday vaazhthukkal, kadithangal, isai, apram marakka mudiyadha ninaivugal.",
 };
 
 export default function RootLayout({
@@ -28,7 +28,7 @@ export default function RootLayout({
           href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎀</text></svg>"
         />
       </head>
-      <body className="antialiased selection:bg-[#FFD6E5] selection:text-[#5A293E]">
+      <body className="antialiased selection:bg-[#9333EA] selection:text-white">
         {children}
       </body>
     </html>

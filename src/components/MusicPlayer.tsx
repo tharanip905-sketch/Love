@@ -12,7 +12,7 @@ import {
   VolumeX,
   ChevronDown,
 } from "lucide-react";
-import { dreamyMusicBox } from "@/lib/audio";
+import { BuiltinTrackMode, dreamyMusicBox } from "@/lib/audio";
 import { readAudioFileAsDataUrl } from "@/lib/storage";
 
 export function MusicPlayer({
@@ -28,6 +28,7 @@ export function MusicPlayer({
   const [expanded, setExpanded] = useState(false);
   const [volume, setVolume] = useState(0.45);
   const [muted, setMuted] = useState(false);
+  const [builtinMode, setBuiltinMode] = useState<BuiltinTrackMode>("birthday");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
@@ -64,9 +65,23 @@ export function MusicPlayer({
       dreamyMusicBox.stop();
       setIsPlaying(false);
     } else {
+      dreamyMusicBox.setMode(builtinMode);
       dreamyMusicBox.setVolume(muted ? 0 : volume);
       dreamyMusicBox.start();
       setIsPlaying(true);
+    }
+  };
+
+  const switchBuiltinTrack = (mode: BuiltinTrackMode) => {
+    setBuiltinMode(mode);
+    dreamyMusicBox.setMode(mode);
+    if (hasCustomTrack) {
+      if (audioRef.current) audioRef.current.pause();
+      onSaveCustomMusic(undefined, undefined);
+    }
+    if (isPlaying) {
+      dreamyMusicBox.stop();
+      dreamyMusicBox.start();
     }
   };
 
@@ -81,6 +96,12 @@ export function MusicPlayer({
       // ignore invalid audio
     }
   };
+
+  const currentTrackTitle = customMusicName
+    ? customMusicName
+    : builtinMode === "birthday"
+      ? "Happy Birthday Music Box 🎂"
+      : "Velvet Music Box Waltz 💜";
 
   return (
     <div className="fixed bottom-4 right-4 z-40">
@@ -99,33 +120,59 @@ export function MusicPlayer({
             initial={{ opacity: 0, y: 12, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.94 }}
-            className="mb-2.5 w-72 rounded-[26px] glass-pink p-4 shadow-xl"
+            className="mb-2.5 w-76 rounded-[26px] glass-pink p-4 shadow-xl text-white"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-[#7A3552] flex items-center gap-1.5">
-                <Music className="w-3.5 h-3.5 text-[#E98BAF]" />
-                Scrapbook Melody
+              <span className="text-xs font-bold text-[#E9D5FF] flex items-center gap-1.5">
+                <Music className="w-3.5 h-3.5 text-[#C084FC]" />
+                Scrapbook Isai
               </span>
               <button
                 type="button"
                 onClick={() => setExpanded(false)}
-                className="p-1 rounded-full hover:bg-[#FFD6E5]/60 text-[#7A3552] cursor-pointer"
+                className="p-1 rounded-full hover:bg-white/15 text-white cursor-pointer"
                 aria-label="Minimize music panel"
               >
                 <ChevronDown className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs font-semibold text-[#5A293E] truncate">
-              {customMusicName ?? "Pastel Music Box Waltz (Built-in)"}
+            <p className="text-xs font-semibold text-white truncate">
+              {currentTrackTitle}
             </p>
+
+            {/* Built-in Melody Selector */}
+            <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                onClick={() => switchBuiltinTrack("birthday")}
+                className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border cursor-pointer transition-colors ${
+                  !hasCustomTrack && builtinMode === "birthday"
+                    ? "bg-white text-[#3B1768] border-white"
+                    : "bg-white/10 text-[#E9D5FF] border-white/20"
+                }`}
+              >
+                🎂 Birthday Paatu
+              </button>
+              <button
+                type="button"
+                onClick={() => switchBuiltinTrack("waltz")}
+                className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border cursor-pointer transition-colors ${
+                  !hasCustomTrack && builtinMode === "waltz"
+                    ? "bg-white text-[#3B1768] border-white"
+                    : "bg-white/10 text-[#E9D5FF] border-white/20"
+                }`}
+              >
+                💜 Kanavu Waltz
+              </button>
+            </div>
 
             {/* Volume slider */}
             <div className="mt-3 flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setMuted((m) => !m)}
-                className="text-[#9A4769] cursor-pointer"
+                className="text-[#E9D5FF] cursor-pointer"
                 aria-label="Toggle mute"
               >
                 {muted || volume === 0 ? (
@@ -144,11 +191,11 @@ export function MusicPlayer({
                   setMuted(false);
                   setVolume(parseFloat(e.target.value));
                 }}
-                className="w-full accent-[#E98BAF] cursor-pointer"
+                className="w-full accent-[#C084FC] cursor-pointer"
               />
             </div>
 
-            <div className="mt-3 pt-3 border-t border-[#F8BFD4]/50 flex items-center justify-between gap-2">
+            <div className="mt-3 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
               <input
                 ref={fileRef}
                 type="file"
@@ -159,10 +206,10 @@ export function MusicPlayer({
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[11px] font-bold text-[#7A3552] border border-[#F8BFD4] hover:bg-[#FFF0F5] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[11px] font-bold text-[#3B1768] hover:bg-[#F3E8FF] cursor-pointer"
               >
-                <Upload className="w-3 h-3 text-[#E98BAF]" />
-                Upload Song
+                <Upload className="w-3 h-3 text-[#9333EA]" />
+                Paatu Upload Pannu
               </button>
 
               {hasCustomTrack && (
@@ -173,9 +220,9 @@ export function MusicPlayer({
                     setIsPlaying(false);
                     onSaveCustomMusic(undefined, undefined);
                   }}
-                  className="text-[11px] font-bold text-[#9A4769] underline cursor-pointer"
+                  className="text-[11px] font-bold text-[#E9D5FF] underline cursor-pointer"
                 >
-                  Use Default Waltz
+                  Built-in Podu
                 </button>
               )}
             </div>
@@ -184,17 +231,17 @@ export function MusicPlayer({
       </AnimatePresence>
 
       {/* Compact Floating Pill */}
-      <div className="glass-pink rounded-full p-1.5 pl-2.5 flex items-center gap-2.5 shadow-[0_12px_30px_-6px_rgba(233,139,175,0.5)]">
+      <div className="glass-pink rounded-full p-1.5 pl-2.5 flex items-center gap-2.5 shadow-[0_12px_30px_-6px_rgba(7,2,16,0.75)]">
         <button
           type="button"
           onClick={togglePlay}
           aria-label={isPlaying ? "Pause music" : "Play music"}
-          className="w-10 h-10 rounded-full bg-gradient-to-br from-[#E98BAF] to-[#F2A6C3] text-white flex items-center justify-center shadow hover:scale-105 transition-transform cursor-pointer"
+          className="w-10 h-10 rounded-full bg-white text-[#3B1768] flex items-center justify-center shadow hover:scale-105 transition-transform cursor-pointer"
         >
           {isPlaying ? (
-            <Pause className="w-4 h-4 fill-white" />
+            <Pause className="w-4 h-4 fill-[#3B1768]" />
           ) : (
-            <Play className="w-4 h-4 fill-white ml-0.5" />
+            <Play className="w-4 h-4 fill-[#3B1768] ml-0.5" />
           )}
         </button>
 
@@ -204,16 +251,17 @@ export function MusicPlayer({
           className="pr-3 text-left cursor-pointer flex items-center gap-2"
         >
           <Disc3
-            className={`w-4 h-4 text-[#E98BAF] ${
+            className={`w-4 h-4 text-[#C084FC] ${
               isPlaying ? "animate-spin" : ""
             }`}
           />
           <div>
-            <p className="text-[11px] font-bold text-[#6A2B46] leading-tight">
-              {isPlaying ? "Playing Melody" : "Music Paused"}
+            <p className="text-[11px] font-bold text-white leading-tight">
+              {isPlaying ? "Isai Olikkudhu" : "Isai Niruthu"}
             </p>
-            <p className="text-[10px] text-[#9A5B74] max-w-[110px] truncate">
-              {customMusicName ?? "Dreamy Waltz"}
+            <p className="text-[10px] text-[#D8C5F2] max-w-[125px] truncate">
+              {customMusicName ??
+                (builtinMode === "birthday" ? "Birthday Paatu 🎂" : "Kanavu Waltz")}
             </p>
           </div>
         </button>

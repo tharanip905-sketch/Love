@@ -7,6 +7,7 @@ import {
   DEFAULT_SECRETS,
   DEFAULT_SETTINGS,
   DEFAULT_TIMELINE,
+  DEFAULT_WISHES,
 } from "@/lib/defaultData";
 import {
   loadScrapbookData,
@@ -14,26 +15,24 @@ import {
   saveAllScrapbookData,
   saveLetters,
   savePhotos,
-  saveSecrets,
   saveSettings,
-  saveTimeline,
+  saveWishes,
   ScrapbookDataState,
 } from "@/lib/storage";
 import {
+  BirthdayWish,
   LoveLetter,
   MemoryCategory,
   PhotoMemory,
-  SecretMemory,
-  TimelineMemory,
 } from "@/types/memory";
 import { FloatingAtmosphere } from "@/components/Decorations";
 import { LoadingCurtain } from "@/components/LoadingCurtain";
 import { Navbar } from "@/components/Navbar";
 import { WelcomeHero } from "@/components/WelcomeHero";
 import { MemorySlideshow } from "@/components/MemorySlideshow";
+import { BirthdayWishesSection } from "@/components/BirthdayWishesSection";
 import { OurMemoriesSection } from "@/components/OurMemoriesSection";
-import { PhotoGallerySection } from "@/components/PhotoGallerySection";
-import { TimelineSection } from "@/components/TimelineSection";
+import { PhotoModals } from "@/components/PhotoModals";
 import { LoveLettersSection } from "@/components/LoveLettersSection";
 import { SurpriseAndSecretSection } from "@/components/SurpriseAndSecretSection";
 import { MusicPlayer } from "@/components/MusicPlayer";
@@ -47,12 +46,10 @@ export default function HomePage() {
     timeline: DEFAULT_TIMELINE,
     letters: DEFAULT_LETTERS,
     secrets: DEFAULT_SECRETS,
+    wishes: DEFAULT_WISHES,
     settings: DEFAULT_SETTINGS,
   });
 
-  const [galleryCategory, setGalleryCategory] = useState<
-    "All" | "Favourites" | MemoryCategory
-  >("All");
   const [selectedPhoto, setSelectedPhoto] = useState<PhotoMemory | null>(null);
   const [addPhotoModalOpen, setAddPhotoModalOpen] = useState(false);
   const [defaultAddCategory, setDefaultAddCategory] =
@@ -109,23 +106,6 @@ export default function HomePage() {
     });
   };
 
-  // Timeline CRUD
-  const handleAddTimeline = (item: TimelineMemory) => {
-    setData((prev) => {
-      const timeline = [...prev.timeline, item];
-      void saveTimeline(timeline);
-      return { ...prev, timeline };
-    });
-  };
-
-  const handleDeleteTimeline = (id: string) => {
-    setData((prev) => {
-      const timeline = prev.timeline.filter((t) => t.id !== id);
-      void saveTimeline(timeline);
-      return { ...prev, timeline };
-    });
-  };
-
   // Letters CRUD
   const handleUpdateLetter = (updated: LoveLetter) => {
     setData((prev) => {
@@ -153,28 +133,20 @@ export default function HomePage() {
     });
   };
 
-  // Secrets CRUD
-  const handleAddSecret = (secret: SecretMemory) => {
+  // Birthday Wishes CRUD
+  const handleAddWish = (wish: BirthdayWish) => {
     setData((prev) => {
-      const secrets = [secret, ...prev.secrets];
-      void saveSecrets(secrets);
-      return { ...prev, secrets };
+      const wishes = [wish, ...prev.wishes];
+      void saveWishes(wishes);
+      return { ...prev, wishes };
     });
   };
 
-  const handleDeleteSecret = (id: string) => {
+  const handleDeleteWish = (id: string) => {
     setData((prev) => {
-      const secrets = prev.secrets.filter((s) => s.id !== id);
-      void saveSecrets(secrets);
-      return { ...prev, secrets };
-    });
-  };
-
-  const handleUnlockChange = (isSecretUnlocked: boolean) => {
-    setData((prev) => {
-      const settings = { ...prev.settings, isSecretUnlocked };
-      void saveSettings(settings);
-      return { ...prev, settings };
+      const wishes = prev.wishes.filter((w) => w.id !== id);
+      void saveWishes(wishes);
+      return { ...prev, wishes };
     });
   };
 
@@ -209,23 +181,23 @@ export default function HomePage() {
         onSelectPhoto={(photo) => setSelectedPhoto(photo)}
       />
 
+      <BirthdayWishesSection
+        wishes={data.wishes}
+        onAddWish={handleAddWish}
+        onDeleteWish={handleDeleteWish}
+      />
+
       <OurMemoriesSection
         photos={data.photos}
         onSelectPhoto={(photo) => setSelectedPhoto(photo)}
-        onFilterGalleryCategory={(cat) => {
-          setGalleryCategory(cat);
-          scrollToSection("gallery");
-        }}
         onOpenAddForCategory={(cat) => {
           setDefaultAddCategory(cat);
           setAddPhotoModalOpen(true);
         }}
       />
 
-      <PhotoGallerySection
+      <PhotoModals
         photos={data.photos}
-        selectedCategory={galleryCategory}
-        onSelectCategory={setGalleryCategory}
         selectedPhoto={selectedPhoto}
         onSelectPhoto={setSelectedPhoto}
         onAddPhoto={handleAddPhoto}
@@ -236,12 +208,6 @@ export default function HomePage() {
         defaultAddCategory={defaultAddCategory}
       />
 
-      <TimelineSection
-        items={data.timeline}
-        onAddItem={handleAddTimeline}
-        onDeleteItem={handleDeleteTimeline}
-      />
-
       <LoveLettersSection
         letters={data.letters}
         onUpdateLetter={handleUpdateLetter}
@@ -249,15 +215,7 @@ export default function HomePage() {
         onDeleteLetter={handleDeleteLetter}
       />
 
-      <SurpriseAndSecretSection
-        secrets={data.secrets}
-        isUnlocked={data.settings.isSecretUnlocked}
-        passcode={data.settings.secretPasscode}
-        hint={data.settings.secretHint}
-        onUnlockChange={handleUnlockChange}
-        onAddSecret={handleAddSecret}
-        onDeleteSecret={handleDeleteSecret}
-      />
+      <SurpriseAndSecretSection />
 
       <FinalSection onRelive={() => scrollToSection("welcome")} />
 
@@ -281,16 +239,13 @@ export default function HomePage() {
         open={settingsModalOpen}
         onClose={() => setSettingsModalOpen(false)}
         data={data}
-        onUpdatePasscode={(secretPasscode, secretHint) => {
-          setData((prev) => {
-            const settings = { ...prev.settings, secretPasscode, secretHint };
-            void saveSettings(settings);
-            return { ...prev, settings };
-          });
-        }}
         onImportData={(imported) => {
-          setData(imported);
-          void saveAllScrapbookData(imported);
+          const normalized: ScrapbookDataState = {
+            ...imported,
+            wishes: imported.wishes ?? DEFAULT_WISHES,
+          };
+          setData(normalized);
+          void saveAllScrapbookData(normalized);
         }}
         onResetAll={() => {
           void resetScrapbookData().then((fresh) => setData(fresh));

@@ -8,6 +8,7 @@ export type MemoryCategory =
 
 export const MEMORY_CATEGORIES: {
   id: MemoryCategory;
+  label: string;
   subtitle: string;
   accent: string;
   emoji: string;
@@ -15,45 +16,51 @@ export const MEMORY_CATEGORIES: {
 }[] = [
   {
     id: "Beautiful Moments",
-    subtitle: "Soft sunlight, quiet smiles & gentle magic",
-    accent: "from-[#FFD6E5] to-[#FFF0F5]",
+    label: "Alagana Nimishangal",
+    subtitle: "Nila velicham, amaithiyana sirippu & azhagiya magic",
+    accent: "from-[#2D1250]/95 to-[#1B0A33]/95",
     emoji: "🌸",
-    quote: "Every soft moment turns into a forever treasure.",
+    quote: "Ovvoru chinna nimishamum endrum marakkaadha pokkisham aagum.",
   },
   {
     id: "Crazy Memories",
-    subtitle: "Unfiltered laughter & spontaneous adventures",
-    accent: "from-[#F8BFD4] to-[#FFD6E5]",
+    label: "Kurumbu Ninaivugal",
+    subtitle: "Kattupadilladha sirippu & thideer adventures",
+    accent: "from-[#3B1768]/95 to-[#200C3B]/95",
     emoji: "✨",
-    quote: "The best stories begin with 'Wait, should we really do this?'",
+    quote: "Best kadhaigal ellam 'Idha pannalama venaama?' nu yosikkum podhu dhan aarambikkum!",
   },
   {
     id: "Favourite Pictures",
-    subtitle: "Snapshots my heart reaches for again & again",
-    accent: "from-[#FFF0F5] to-[#FFD6E5]",
+    label: "Pidicha Photokkal",
+    subtitle: "Manasu thirumba thirumba paarka aasaipadra snapshots",
+    accent: "from-[#2B104B]/95 to-[#18082E]/95",
     emoji: "📸",
-    quote: "Some frames hold an entire universe of feeling.",
+    quote: "Sila photokkal kulla oru muzhu ulagame olichirukkum.",
   },
   {
     id: "Unforgettable Days",
-    subtitle: "Milestones & golden hours etched in pink",
-    accent: "from-[#FFD6E5] to-[#F8BFD4]",
+    label: "Marakka Mudiyadha Naatkal",
+    subtitle: "Velvet purple-la ezhudhappatta ponmaana naatkal",
+    accent: "from-[#351460]/95 to-[#1D0B36]/95",
     emoji: "🎀",
-    quote: "Days that glow long after the sunset fades.",
+    quote: "Sooriyan maraindha piragum manasula oli veesura naatkal.",
   },
   {
     id: "Little Happiness",
-    subtitle: "Sweet treats, warm tea & tiny everyday joys",
-    accent: "from-[#FFF0F5] to-[#FFFFFF]",
+    label: "Chinna Sandhosham",
+    subtitle: "Sweet treats, soodana tea & dhinam nadakkura chinna magizhchi",
+    accent: "from-[#2F1354]/95 to-[#190930]/95",
     emoji: "🍓",
-    quote: "Joy lives in the smallest, sweetest corners of the day.",
+    quote: "Sandhosham eppovum chinna chinna vishayangal-la dhan olinjirukkum.",
   },
   {
     id: "Forever Memories",
-    subtitle: "Timeless keepsakes locked gently in the soul",
-    accent: "from-[#E98BAF]/30 to-[#FFD6E5]",
+    label: "Endrum Ninaivugal",
+    subtitle: "Kaalam maari ponalum aathmaavula pookkura ninaivugal",
+    accent: "from-[#431978]/90 to-[#1E0C38]/95",
     emoji: "💗",
-    quote: "Even when seasons change, these feelings stay in bloom.",
+    quote: "Kaalangal maarinaalum indha unarvugal eppovum vaadaadhu.",
   },
 ];
 
@@ -99,6 +106,15 @@ export interface SecretMemory {
   image: string;
 }
 
+export interface BirthdayWish {
+  id: string;
+  author: string;
+  title: string;
+  message: string;
+  emoji: string;
+  createdAt: string;
+}
+
 export interface ScrapbookSettings {
   id: string;
   secretPasscode: string;
@@ -107,4 +123,5 @@ export interface ScrapbookSettings {
   customMusicName?: string;
   customMusicDataUrl?: string;
   floatingAnimations: boolean;
+  localeVersion?: string;
 }

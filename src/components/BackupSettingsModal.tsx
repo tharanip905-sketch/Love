@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, KeyRound, RotateCcw, Upload, X } from "lucide-react";
+import { Download, RotateCcw, Upload, X } from "lucide-react";
 import { ScrapbookDataState } from "@/lib/storage";
 import { PinkBow } from "./Decorations";
 
@@ -10,29 +10,23 @@ export function BackupSettingsModal({
   open,
   onClose,
   data,
-  onUpdatePasscode,
   onImportData,
   onResetAll,
 }: {
   open: boolean;
   onClose: () => void;
   data: ScrapbookDataState;
-  onUpdatePasscode: (newPasscode: string, newHint: string) => void;
   onImportData: (imported: ScrapbookDataState) => void;
   onResetAll: () => void;
 }) {
-  const [passcode, setPasscode] = useState(data.settings.secretPasscode);
-  const [hint, setHint] = useState(data.settings.secretHint);
   const [statusMsg, setStatusMsg] = useState("");
   const importRef = useRef<HTMLInputElement | null>(null);
 
   React.useEffect(() => {
     if (open) {
-      setPasscode(data.settings.secretPasscode);
-      setHint(data.settings.secretHint);
       setStatusMsg("");
     }
-  }, [open, data.settings]);
+  }, [open]);
 
   const handleExport = () => {
     const blob = new Blob([JSON.stringify(data, null, 2)], {
@@ -41,10 +35,10 @@ export function BackupSettingsModal({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `my-little-world-scrapbook-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `happiest-birthday-healer-scrapbook-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setStatusMsg("Scrapbook backup downloaded! 🎀");
+    setStatusMsg("Scrapbook backup download aayiduchu! 🎀");
   };
 
   const handleImportFile = async (file?: File) => {
@@ -52,22 +46,15 @@ export function BackupSettingsModal({
     try {
       const text = await file.text();
       const parsed = JSON.parse(text) as ScrapbookDataState;
-      if (parsed.photos && parsed.timeline && parsed.letters) {
+      if (parsed.photos && parsed.letters) {
         onImportData(parsed);
-        setStatusMsg("Scrapbook restored successfully! 💗");
+        setStatusMsg("Scrapbook restore aayiduchu! 💗");
       } else {
-        setStatusMsg("That file doesn't look like a valid scrapbook backup.");
+        setStatusMsg("Idhu valid scrapbook backup file maadhiri theriyala.");
       }
     } catch {
-      setStatusMsg("Could not read that JSON backup file.");
+      setStatusMsg("Indha JSON backup file-a padikka mudiyala.");
     }
-  };
-
-  const handleSavePasscode = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!passcode.trim()) return;
-    onUpdatePasscode(passcode.trim(), hint.trim());
-    setStatusMsg("Secret Vault passcode updated! ✨");
   };
 
   return (
@@ -77,7 +64,7 @@ export function BackupSettingsModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-[#491D30]/45 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0B0315]/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={onClose}
         >
           <motion.div
@@ -85,74 +72,44 @@ export function BackupSettingsModal({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.94, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-[30px] bg-gradient-to-br from-white to-[#FFF0F5] border-2 border-[#F8BFD4] p-6 shadow-2xl space-y-5"
+            className="w-full max-w-md rounded-[30px] bg-gradient-to-br from-[#2B124C] to-[#160829] border-2 border-white/25 p-6 shadow-2xl space-y-5 text-white"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <PinkBow className="w-7 h-5" />
-                <h3 className="font-cursive text-3xl text-[#6A2B46]">
-                  Scrapbook Settings
+                <h3 className="font-cursive text-3xl text-white">
+                  Scrapbook Amaippugal
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-full bg-[#FFF0F5] text-[#7A3552] cursor-pointer"
+                className="p-2 rounded-full bg-white/15 text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form
-              onSubmit={handleSavePasscode}
-              className="rounded-2xl bg-white/85 border border-[#FFD6E5] p-4 space-y-2.5"
-            >
-              <label className="text-xs font-bold text-[#7A3552] flex items-center gap-1.5">
-                <KeyRound className="w-3.5 h-3.5 text-[#E98BAF]" />
-                Secret Vault Passcode & Hint
-              </label>
-              <input
-                type="text"
-                value={passcode}
-                onChange={(e) => setPasscode(e.target.value)}
-                placeholder="Passcode"
-                className="w-full px-3 py-2 rounded-xl border border-[#F8BFD4] text-sm"
-              />
-              <input
-                type="text"
-                value={hint}
-                onChange={(e) => setHint(e.target.value)}
-                placeholder="Hint shown on lock screen"
-                className="w-full px-3 py-2 rounded-xl border border-[#F8BFD4] text-xs"
-              />
-              <button
-                type="submit"
-                className="px-4 py-1.5 rounded-full bg-[#E98BAF] text-white text-xs font-bold cursor-pointer"
-              >
-                Update Secret Key
-              </button>
-            </form>
-
-            <div className="rounded-2xl bg-white/85 border border-[#FFD6E5] p-4 space-y-2.5">
-              <p className="text-xs font-bold text-[#7A3552]">
-                Backup & Restore Memories
+            <div className="rounded-2xl bg-[#130722]/75 border border-white/15 p-4 space-y-2.5">
+              <p className="text-xs font-bold text-[#E9D5FF]">
+                Memories Backup &amp; Restore
               </p>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={handleExport}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFF0F5] border border-[#F8BFD4] text-xs font-bold text-[#6A2B46] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-white hover:bg-white/25 cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#E98BAF]" />
-                  Export JSON
+                  <Download className="w-3.5 h-3.5 text-[#C084FC]" />
+                  JSON Download Pannu
                 </button>
                 <button
                   type="button"
                   onClick={() => importRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFF0F5] border border-[#F8BFD4] text-xs font-bold text-[#6A2B46] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-white hover:bg-white/25 cursor-pointer"
                 >
-                  <Upload className="w-3.5 h-3.5 text-[#E98BAF]" />
-                  Import JSON
+                  <Upload className="w-3.5 h-3.5 text-[#C084FC]" />
+                  JSON Restore Pannu
                 </button>
                 <input
                   ref={importRef}
@@ -163,23 +120,23 @@ export function BackupSettingsModal({
                 />
               </div>
 
-              <div className="pt-2 border-t border-[#FFD6E5]">
+              <div className="pt-2 border-t border-white/15">
                 <button
                   type="button"
                   onClick={() => {
                     onResetAll();
-                    setStatusMsg("Reset to original dreamy memories! 🌸");
+                    setStatusMsg("Default Tanglish ninaivugalukku maathiyachu! 🌸");
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-500 hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-300 hover:underline cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  Reset Scrapbook to Default Memories
+                  Default Ninaivugalukku Maathu
                 </button>
               </div>
             </div>
 
             {statusMsg && (
-              <p className="text-xs font-bold text-[#9A4769] text-center">
+              <p className="text-xs font-bold text-[#E9D5FF] text-center">
                 {statusMsg}
               </p>
             )}

@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Camera,
   Heart,
   Lock,
   Mail,
@@ -15,11 +14,10 @@ import {
 import { PinkBow } from "./Decorations";
 
 const NAV_ITEMS = [
-  { label: "Welcome", href: "#welcome", icon: Heart },
-  { label: "Our Memories", href: "#memories", icon: Sparkles },
-  { label: "Gallery", href: "#gallery", icon: Camera },
-  { label: "Timeline", href: "#timeline", icon: Heart },
-  { label: "Letters", href: "#letters", icon: Mail },
+  { label: "Varaverpu", href: "#welcome", icon: Heart },
+  { label: "Birthday 🎂", href: "#birthday", icon: Sparkles },
+  { label: "Ninaivugal", href: "#memories", icon: Sparkles },
+  { label: "Kadithangal", href: "#letters", icon: Mail },
   { label: "Surprise", href: "#surprise", icon: Lock },
 ];
 
@@ -43,8 +41,8 @@ export function Navbar({
             className="flex items-center gap-2.5 group shrink-0"
           >
             <PinkBow className="w-8 h-6 transition-transform duration-300 group-hover:scale-110" />
-            <span className="font-cursive text-2xl sm:text-3xl text-[#7A3552] leading-none pt-1">
-              My Little World
+            <span className="font-cursive text-2xl sm:text-3xl text-white leading-none pt-1">
+              Happiest Birthday Healer
             </span>
           </a>
 
@@ -53,7 +51,7 @@ export function Navbar({
               <a
                 key={item.href}
                 href={item.href}
-                className="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#7A3552]/85 hover:text-[#5A293E] hover:bg-[#FFD6E5]/65 transition-all"
+                className="px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#E9D5FF] hover:text-white hover:bg-white/15 transition-all"
               >
                 {item.label}
               </a>
@@ -71,19 +69,19 @@ export function Navbar({
               }
               className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                 floatingAnimations
-                  ? "bg-[#FFF0F5] border-[#F8BFD4] text-[#9A4769]"
-                  : "bg-white/70 border-[#FFD6E5] text-[#8B556B]"
+                  ? "bg-[#7C3AED]/45 border-[#C084FC]/60 text-white"
+                  : "bg-white/10 border-white/25 text-[#D8C5F2]"
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              {floatingAnimations ? "Dreamy FX On" : "FX Paused"}
+              <Sparkles className="w-3.5 h-3.5 text-[#E9D5FF]" />
+              {floatingAnimations ? "Kanavu FX On" : "FX Niruthu"}
             </button>
 
             <button
               type="button"
               onClick={onOpenBackupModal}
               title="Scrapbook Backup & Settings"
-              className="p-2 rounded-full bg-white/80 hover:bg-[#FFD6E5]/70 text-[#7A3552] border border-[#F8BFD4]/70 transition-all cursor-pointer"
+              className="p-2 rounded-full bg-white/12 hover:bg-white/22 text-white border border-white/25 transition-all cursor-pointer"
               aria-label="Open Scrapbook Settings"
             >
               <Settings className="w-4 h-4" />
@@ -92,7 +90,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-full bg-white/80 hover:bg-[#FFD6E5]/70 text-[#7A3552] border border-[#F8BFD4]/70 transition-all cursor-pointer"
+              className="lg:hidden p-2 rounded-full bg-white/12 hover:bg-white/22 text-white border border-white/25 transition-all cursor-pointer"
               aria-label="Toggle Menu"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -116,9 +114,9 @@ export function Navbar({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold text-[#6D314B] hover:bg-[#FFD6E5]/60 transition-colors"
+                    className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold text-[#F3E8FF] hover:bg-white/15 transition-colors"
                   >
-                    <Icon className="w-4 h-4 text-[#E98BAF]" />
+                    <Icon className="w-4 h-4 text-[#C084FC]" />
                     {item.label}
                   </a>
                 );
@@ -129,12 +127,12 @@ export function Navbar({
                   onToggleAnimations();
                   setMobileOpen(false);
                 }}
-                className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold text-[#6D314B] hover:bg-[#FFD6E5]/60 transition-colors text-left cursor-pointer"
+                className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold text-[#F3E8FF] hover:bg-white/15 transition-colors text-left cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-[#E98BAF]" />
+                <Sparkles className="w-4 h-4 text-[#C084FC]" />
                 {floatingAnimations
-                  ? "Pause Floating Hearts & Butterflies"
-                  : "Resume Floating Hearts & Butterflies"}
+                  ? "Parakkura Hearts & Butterflies Niruthu"
+                  : "Parakkura Hearts & Butterflies Podu"}
               </button>
             </motion.div>
           )}

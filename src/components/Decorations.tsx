@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 
 export function PinkBow({
   className = "w-10 h-7",
-  color = "#E98BAF",
-  highlight = "#FFD6E5",
+  color = "#9333EA",
+  highlight = "#F3E8FF",
 }: {
   className?: string;
   color?: string;
@@ -60,8 +60,8 @@ export function PinkBow({
 
 export function SakuraFlower({
   className = "w-7 h-7",
-  petalColor = "#FFD6E5",
-  centerColor = "#E98BAF",
+  petalColor = "#F3E8FF",
+  centerColor = "#A855F7",
 }: {
   className?: string;
   petalColor?: string;
@@ -93,8 +93,8 @@ export function SakuraFlower({
 
 export function ButterflySvg({
   className = "w-8 h-8",
-  primary = "#F8BFD4",
-  accent = "#E98BAF",
+  primary = "#E9D5FF",
+  accent = "#A855F7",
 }: {
   className?: string;
   primary?: string;
@@ -122,19 +122,19 @@ export function ButterflySvg({
       />
       <path
         d="M31 35 C22 38, 12 48, 18 54 C24 58, 30 47, 31 37 Z"
-        fill="#FFD6E5"
+        fill="#FFFFFF"
         stroke={accent}
         strokeWidth="1.5"
       />
       <path
         d="M33 35 C42 38, 52 48, 46 54 C40 58, 34 47, 33 37 Z"
-        fill="#FFD6E5"
+        fill="#FFFFFF"
         stroke={accent}
         strokeWidth="1.5"
       />
       <rect x="30.5" y="22" width="3" height="20" rx="1.5" fill={accent} />
-      <path d="M31 23 C28 17, 25 16, 24 17" stroke={accent} strokeWidth="1.3" strokeLinecap="round" />
-      <path d="M33 23 C36 17, 39 16, 40 17" stroke={accent} strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M31 23 C28 17, 25 16, 24 17" stroke="#FFFFFF" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M33 23 C36 17, 39 16, 40 17" stroke="#FFFFFF" strokeWidth="1.3" strokeLinecap="round" />
     </svg>
   );
 }
@@ -156,25 +156,25 @@ export function RibbonSectionHeader({
       transition={{ duration: 0.6, ease: "easeOut" }}
       className="text-center max-w-2xl mx-auto mb-12 px-4"
     >
-      <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-[#F8BFD4] shadow-sm mb-3">
+      <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2A114A]/85 border border-[#C084FC]/45 shadow-md mb-3">
         <SakuraFlower className="w-4 h-4" />
-        <span className="text-xs font-semibold tracking-widest uppercase text-[#B35D7F]">
+        <span className="text-xs font-semibold tracking-widest uppercase text-[#E9D5FF]">
           {eyebrow}
         </span>
         <SakuraFlower className="w-4 h-4" />
       </div>
-      <h2 className="font-cursive text-5xl sm:text-6xl text-[#7A3552] leading-tight drop-shadow-[0_2px_10px_rgba(248,191,212,0.45)]">
+      <h2 className="font-cursive text-5xl sm:text-6xl text-white leading-tight drop-shadow-[0_4px_18px_rgba(168,85,247,0.55)]">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-sm sm:text-base text-[#8B556B] font-medium leading-relaxed">
+        <p className="mt-3 text-sm sm:text-base text-[#D8C5F2] font-medium leading-relaxed">
           {subtitle}
         </p>
       )}
       <div className="mt-5 flex items-center justify-center gap-3">
-        <span className="h-[1.5px] w-14 bg-gradient-to-r from-transparent to-[#E98BAF]" />
+        <span className="h-[1.5px] w-14 bg-gradient-to-r from-transparent to-[#C084FC]" />
         <PinkBow className="w-8 h-6" />
-        <span className="h-[1.5px] w-14 bg-gradient-to-l from-transparent to-[#E98BAF]" />
+        <span className="h-[1.5px] w-14 bg-gradient-to-l from-transparent to-[#C084FC]" />
       </div>
     </motion.div>
   );
@@ -217,7 +217,7 @@ export function FloatingAtmosphere({ enabled }: { enabled: boolean }) {
           animate={{
             y: "-12vh",
             x: [0, p.sway, -p.sway * 0.6, p.sway * 0.5, 0],
-            opacity: [0, 0.72, 0.78, 0.65, 0],
+            opacity: [0, 0.72, 0.82, 0.65, 0],
             rotate: p.kind === "flower" ? [0, 120, 240, 360] : [0, 8, -8, 4, 0],
           }}
           transition={{
@@ -229,12 +229,12 @@ export function FloatingAtmosphere({ enabled }: { enabled: boolean }) {
           style={{ left: p.left, position: "absolute" }}
         >
           {p.kind === "heart" && (
-            <svg width={p.size} height={p.size} viewBox="0 0 24 24" fill="#F8BFD4">
+            <svg width={p.size} height={p.size} viewBox="0 0 24 24" fill="#D8B4FE">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
             </svg>
           )}
-          {p.kind === "butterfly" && <ButterflySvg className="w-7 h-7 opacity-75" />}
-          {p.kind === "flower" && <SakuraFlower className="w-6 h-6 opacity-80" />}
+          {p.kind === "butterfly" && <ButterflySvg className="w-7 h-7 opacity-85" />}
+          {p.kind === "flower" && <SakuraFlower className="w-6 h-6 opacity-85" />}
         </motion.div>
       ))}
     </div>

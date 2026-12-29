@@ -1,14 +1,17 @@
 "use client";
 
 import {
+  BIRTHDAY_HEALER_LETTER,
   DEFAULT_LETTERS,
   DEFAULT_PHOTOS,
   DEFAULT_SECRETS,
   DEFAULT_SETTINGS,
   DEFAULT_TIMELINE,
+  DEFAULT_WISHES,
   UPLOADED_GALLERY_PHOTOS,
 } from "./defaultData";
 import {
+  BirthdayWish,
   LoveLetter,
   PhotoMemory,
   ScrapbookSettings,
@@ -17,13 +20,14 @@ import {
 } from "@/types/memory";
 
 const DB_NAME = "MyLittleWorldScrapbookDB";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 const STORES = {
   PHOTOS: "photos",
   TIMELINE: "timeline",
   LETTERS: "letters",
   SECRETS: "secrets",
+  WISHES: "wishes",
   SETTINGS: "settings",
 } as const;
 
@@ -85,18 +89,30 @@ export interface ScrapbookDataState {
   timeline: TimelineMemory[];
   letters: LoveLetter[];
   secrets: SecretMemory[];
+  wishes: BirthdayWish[];
   settings: ScrapbookSettings;
+}
+
+function mergeBuiltIns<T extends { id: string }>(
+  existing: T[],
+  defaults: T[]
+): T[] {
+  const defaultMap = new Map(defaults.map((item) => [item.id, item]));
+  const customOnly = existing.filter((item) => !defaultMap.has(item.id));
+  return [...customOnly, ...defaults];
 }
 
 export async function loadScrapbookData(): Promise<ScrapbookDataState> {
   try {
-    const [photos, timeline, letters, secrets, settingsArr] = await Promise.all([
-      getAllFromStore<PhotoMemory>(STORES.PHOTOS),
-      getAllFromStore<TimelineMemory>(STORES.TIMELINE),
-      getAllFromStore<LoveLetter>(STORES.LETTERS),
-      getAllFromStore<SecretMemory>(STORES.SECRETS),
-      getAllFromStore<ScrapbookSettings>(STORES.SETTINGS),
-    ]);
+    const [photos, timeline, letters, secrets, wishes, settingsArr] =
+      await Promise.all([
+        getAllFromStore<PhotoMemory>(STORES.PHOTOS),
+        getAllFromStore<TimelineMemory>(STORES.TIMELINE),
+        getAllFromStore<LoveLetter>(STORES.LETTERS),
+        getAllFromStore<SecretMemory>(STORES.SECRETS),
+        getAllFromStore<BirthdayWish>(STORES.WISHES),
+        getAllFromStore<ScrapbookSettings>(STORES.SETTINGS),
+      ]);
 
     const hasSeeded =
       photos.length > 0 ||
@@ -110,34 +126,84 @@ export async function loadScrapbookData(): Promise<ScrapbookDataState> {
         timeline: DEFAULT_TIMELINE,
         letters: DEFAULT_LETTERS,
         secrets: DEFAULT_SECRETS,
+        wishes: DEFAULT_WISHES,
         settings: DEFAULT_SETTINGS,
       };
       await saveAllScrapbookData(initial);
       return initial;
     }
 
-    // Ensure newly added user gallery photos (user-photo-01..17) appear automatically
-    // even if the browser already seeded an earlier version of IndexedDB.
+    const currentSettings = settingsArr[0]
+      ? { ...DEFAULT_SETTINGS, ...settingsArr[0], localeVersion: settingsArr[0].localeVersion }
+      : DEFAULT_SETTINGS;
+
+    // Upgrade built-in text items to Tanglish once while preserving user-added custom items
+    if (currentSettings.localeVersion !== "tanglish-v1") {
+      const favMap = new Map(photos.map((p) => [p.id, p.isFavorite]));
+      const refreshedDefaults = DEFAULT_PHOTOS.map((p) => ({
+        ...p,
+        isFavorite: favMap.has(p.id) ? favMap.get(p.id) : p.isFavorite,
+      }));
+      const upgradedPhotos = mergeBuiltIns(photos, refreshedDefaults);
+      const upgradedLetters = mergeBuiltIns(letters, DEFAULT_LETTERS);
+      const upgradedWishes = mergeBuiltIns(wishes, DEFAULT_WISHES);
+      const upgradedSecrets = mergeBuiltIns(secrets, DEFAULT_SECRETS);
+      const upgradedSettings: ScrapbookSettings = {
+        ...currentSettings,
+        secretHint: DEFAULT_SETTINGS.secretHint,
+        localeVersion: "tanglish-v1",
+      };
+
+      const upgraded: ScrapbookDataState = {
+        photos: upgradedPhotos,
+        timeline: DEFAULT_TIMELINE,
+        letters: upgradedLetters,
+        secrets: upgradedSecrets,
+        wishes: upgradedWishes,
+        settings: upgradedSettings,
+      };
+      await saveAllScrapbookData(upgraded);
+      return upgraded;
+    }
+
     const existingIds = new Set(photos.map((p) => p.id));
     const missingUploaded = UPLOADED_GALLERY_PHOTOS.filter(
       (p) => !existingIds.has(p.id)
     );
 
     const mergedPhotos =
-      photos.length > 0
-        ? [...missingUploaded, ...photos]
-        : DEFAULT_PHOTOS;
+      photos.length > 0 ? [...missingUploaded, ...photos] : DEFAULT_PHOTOS;
 
     if (missingUploaded.length > 0) {
       await replaceStore(STORES.PHOTOS, mergedPhotos);
     }
 
+    const hasBirthdayLetter = letters.some(
+      (l) => l.id === BIRTHDAY_HEALER_LETTER.id
+    );
+    const mergedLetters =
+      letters.length > 0
+        ? hasBirthdayLetter
+          ? letters
+          : [BIRTHDAY_HEALER_LETTER, ...letters]
+        : DEFAULT_LETTERS;
+
+    if (!hasBirthdayLetter && letters.length > 0) {
+      await replaceStore(STORES.LETTERS, mergedLetters);
+    }
+
+    const mergedWishes = wishes.length > 0 ? wishes : DEFAULT_WISHES;
+    if (wishes.length === 0) {
+      await replaceStore(STORES.WISHES, mergedWishes);
+    }
+
     return {
       photos: mergedPhotos,
       timeline: timeline.length > 0 ? timeline : DEFAULT_TIMELINE,
-      letters: letters.length > 0 ? letters : DEFAULT_LETTERS,
+      letters: mergedLetters,
       secrets: secrets.length > 0 ? secrets : DEFAULT_SECRETS,
-      settings: settingsArr[0] ? { ...DEFAULT_SETTINGS, ...settingsArr[0] } : DEFAULT_SETTINGS,
+      wishes: mergedWishes,
+      settings: currentSettings,
     };
   } catch {
     return {
@@ -145,17 +211,21 @@ export async function loadScrapbookData(): Promise<ScrapbookDataState> {
       timeline: DEFAULT_TIMELINE,
       letters: DEFAULT_LETTERS,
       secrets: DEFAULT_SECRETS,
+      wishes: DEFAULT_WISHES,
       settings: DEFAULT_SETTINGS,
     };
   }
 }
 
-export async function saveAllScrapbookData(data: ScrapbookDataState): Promise<void> {
+export async function saveAllScrapbookData(
+  data: ScrapbookDataState
+): Promise<void> {
   await Promise.all([
     replaceStore(STORES.PHOTOS, data.photos),
     replaceStore(STORES.TIMELINE, data.timeline),
     replaceStore(STORES.LETTERS, data.letters),
     replaceStore(STORES.SECRETS, data.secrets),
+    replaceStore(STORES.WISHES, data.wishes),
     replaceStore(STORES.SETTINGS, [data.settings]),
   ]);
 }
@@ -176,6 +246,10 @@ export async function saveSecrets(secrets: SecretMemory[]): Promise<void> {
   await replaceStore(STORES.SECRETS, secrets);
 }
 
+export async function saveWishes(wishes: BirthdayWish[]): Promise<void> {
+  await replaceStore(STORES.WISHES, wishes);
+}
+
 export async function saveSettings(settings: ScrapbookSettings): Promise<void> {
   await replaceStore(STORES.SETTINGS, [settings]);
 }
@@ -186,17 +260,18 @@ export async function resetScrapbookData(): Promise<ScrapbookDataState> {
     timeline: DEFAULT_TIMELINE,
     letters: DEFAULT_LETTERS,
     secrets: DEFAULT_SECRETS,
+    wishes: DEFAULT_WISHES,
     settings: DEFAULT_SETTINGS,
   };
   await saveAllScrapbookData(fresh);
   return fresh;
 }
 
-/**
- * Compresses an uploaded image file to a fast-loading JPEG/WebP Data URL
- * while preserving crisp quality for Polaroids & full-screen lightbox.
- */
-export function compressImageFile(file: File, maxDimension = 1400, quality = 0.85): Promise<string> {
+export function compressImageFile(
+  file: File,
+  maxDimension = 1400,
+  quality = 0.85
+): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {

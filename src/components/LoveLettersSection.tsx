@@ -86,19 +86,19 @@ export function LoveLettersSection({
     <section id="letters" className="py-20 px-4 sm:px-6 relative z-20">
       <div className="max-w-6xl mx-auto">
         <RibbonSectionHeader
-          eyebrow="Love Letters & Notes"
-          title="Sealed With Pink Ribbons"
-          subtitle="Tap an envelope to break the wax seal, unfold a handwritten letter, or write and edit your own personal messages."
+          eyebrow="Anbu Kadithangal"
+          title="Velvet Ribbon-la Kattiya Kaditham"
+          subtitle="Envelope-a click panni seal-a odachu kaiyeluthu kadithatha padi, illana unnoda sondha message ezhudhi edit pannu."
         />
 
         <div className="flex justify-center mb-12">
           <button
             type="button"
             onClick={() => setNewModal(true)}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-pink text-[#6A2B46] font-bold text-sm hover:bg-white hover:-translate-y-0.5 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#3B1768] font-bold text-sm shadow-lg hover:bg-[#F3E8FF] hover:-translate-y-0.5 transition-all cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-[#E98BAF]" />
-            <span>Write a New Love Letter</span>
+            <Plus className="w-4 h-4 text-[#9333EA]" />
+            <span>Pudhu Kaditham Ezhudhu</span>
           </button>
         </div>
 
@@ -117,14 +117,14 @@ export function LoveLettersSection({
                 onClick={() => openEnvelope(letter)}
                 className="cursor-pointer group relative"
               >
-                {/* Envelope Container */}
-                <div className="relative rounded-[26px] bg-gradient-to-br from-[#FFF8FB] via-[#FFE6F0] to-[#FFD6E5] border-2 border-white shadow-[0_18px_40px_-12px_rgba(233,139,175,0.42)] p-6 pt-12 overflow-hidden min-h-[250px] flex flex-col justify-between">
+                {/* Dark Royal Purple Envelope Container */}
+                <div className="relative rounded-[26px] bg-gradient-to-br from-[#3A1766] via-[#2B114D] to-[#1D0A36] border-2 border-white/30 shadow-[0_20px_50px_-12px_rgba(7,2,16,0.85)] p-6 pt-12 overflow-hidden min-h-[250px] flex flex-col justify-between">
                   {/* Animated Top Envelope Flap */}
                   <motion.div
                     animate={{ rotateX: isOpen ? 165 : 0 }}
                     transition={{ duration: 0.5, ease: "easeInOut" }}
                     style={{ transformOrigin: "top center" }}
-                    className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-[#F8BFD4]/75 to-[#FFD6E5]/55 border-b border-white/80 pointer-events-none"
+                    className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-[#581C87]/80 to-[#3B1768]/65 border-b border-white/25 pointer-events-none"
                   >
                     <svg
                       viewBox="0 0 400 100"
@@ -135,33 +135,33 @@ export function LoveLettersSection({
                         d="M0,0 L200,90 L400,0"
                         fill="none"
                         stroke="#FFFFFF"
-                        strokeWidth="3"
+                        strokeWidth="2.5"
                       />
                     </svg>
                   </motion.div>
 
                   {/* Wax Heart Seal */}
-                  <div className="absolute top-12 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-gradient-to-br from-[#E98BAF] to-[#D46B94] border-2 border-white shadow-md flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                  <div className="absolute top-12 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white border-2 border-[#C084FC] shadow-lg flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
                     {letter.sealEmoji}
                   </div>
 
                   <div className="mt-6 text-center relative z-10">
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#B35D7F]">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#C084FC]">
                       {letter.date}
                     </span>
-                    <h3 className="font-cursive text-3xl text-[#6A2B46] mt-1">
+                    <h3 className="font-cursive text-3xl text-white mt-1">
                       {letter.title}
                     </h3>
-                    <p className="font-handwritten text-xl text-[#8B556B] mt-2 line-clamp-2">
+                    <p className="font-handwritten text-xl text-[#E2D4F8] mt-2 line-clamp-2">
                       “{letter.preview}”
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-white/75 flex items-center justify-between text-xs font-bold text-[#9A4769]">
-                    <span>To: {letter.to}</span>
-                    <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                      <MailOpen className="w-3.5 h-3.5 text-[#E98BAF]" />
-                      Open Letter
+                  <div className="mt-5 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-bold text-[#E9D5FF]">
+                    <span>Anbudan: {letter.to}</span>
+                    <span className="inline-flex items-center gap-1 text-white group-hover:translate-x-0.5 transition-transform">
+                      <MailOpen className="w-3.5 h-3.5 text-[#C084FC]" />
+                      Kaditham Thira
                     </span>
                   </div>
                 </div>
@@ -171,14 +171,14 @@ export function LoveLettersSection({
         </div>
       </div>
 
-      {/* Opened Handwritten Letter Modal */}
+      {/* Opened Handwritten Letter Modal (crisp ivory-white stationery) */}
       <AnimatePresence>
         {activeLetter && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#491D30]/55 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#090212]/80 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={() => setOpenLetterId(null)}
           >
             <motion.div
@@ -187,14 +187,13 @@ export function LoveLettersSection({
               exit={{ y: 24, scale: 0.95, opacity: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl letter-paper rounded-[28px] border-2 border-[#F8BFD4] p-6 sm:p-10 pl-12 sm:pl-14 relative max-h-[88vh] overflow-y-auto"
+              className="w-full max-w-2xl letter-paper rounded-[28px] border-2 border-[#D8B4FE] p-6 sm:p-10 pl-12 sm:pl-14 relative max-h-[88vh] overflow-y-auto"
             >
-              {/* Decorative top bow */}
               <div className="flex items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2">
                   <PinkBow className="w-8 h-6" />
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#B35D7F]">
-                    Handwritten Keepsake
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9]">
+                    Kaiyeluthu Pokkisham
                   </span>
                 </div>
 
@@ -203,19 +202,19 @@ export function LoveLettersSection({
                     <button
                       type="button"
                       onClick={() => setEditing(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#F8BFD4] text-xs font-bold text-[#7A3552] hover:bg-[#FFF0F5] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#C084FC] text-xs font-bold text-[#3B1768] hover:bg-[#F3E8FF] cursor-pointer"
                     >
-                      <Edit3 className="w-3.5 h-3.5 text-[#E98BAF]" />
-                      Edit Letter
+                      <Edit3 className="w-3.5 h-3.5 text-[#9333EA]" />
+                      Edit Pannu
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={handleSaveEdit}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E98BAF] text-white text-xs font-bold shadow cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#7C3AED] text-white text-xs font-bold shadow cursor-pointer"
                     >
                       <Save className="w-3.5 h-3.5" />
-                      Save
+                      Save Pannu
                     </button>
                   )}
 
@@ -237,7 +236,7 @@ export function LoveLettersSection({
                     type="button"
                     onClick={() => setOpenLetterId(null)}
                     aria-label="Close letter"
-                    className="p-2 rounded-full bg-white border border-[#F8BFD4] text-[#7A3552] hover:bg-[#FFD6E5] cursor-pointer"
+                    className="p-2 rounded-full bg-white border border-[#C084FC] text-[#3B1768] hover:bg-[#E9D5FF] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -245,13 +244,13 @@ export function LoveLettersSection({
               </div>
 
               {editing ? (
-                <div className="space-y-3 mt-4">
+                <div className="space-y-3 mt-4 text-[#2E1049]">
                   <input
                     type="text"
                     value={draftTitle}
                     onChange={(e) => setDraftTitle(e.target.value)}
                     placeholder="Letter Title"
-                    className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-[#F8BFD4] font-cursive text-3xl text-[#6A2B46]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#C084FC] font-cursive text-3xl text-[#2E1049]"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <input
@@ -259,56 +258,56 @@ export function LoveLettersSection({
                       value={draftTo}
                       onChange={(e) => setDraftTo(e.target.value)}
                       placeholder="To"
-                      className="px-3 py-2 rounded-xl bg-white/90 border border-[#F8BFD4] text-sm"
+                      className="px-3 py-2 rounded-xl bg-white border border-[#C084FC] text-sm text-[#2E1049]"
                     />
                     <input
                       type="text"
                       value={draftFrom}
                       onChange={(e) => setDraftFrom(e.target.value)}
                       placeholder="From"
-                      className="px-3 py-2 rounded-xl bg-white/90 border border-[#F8BFD4] text-sm"
+                      className="px-3 py-2 rounded-xl bg-white border border-[#C084FC] text-sm text-[#2E1049]"
                     />
                     <input
                       type="text"
                       value={draftDate}
                       onChange={(e) => setDraftDate(e.target.value)}
                       placeholder="Date"
-                      className="px-3 py-2 rounded-xl bg-white/90 border border-[#F8BFD4] text-sm"
+                      className="px-3 py-2 rounded-xl bg-white border border-[#C084FC] text-sm text-[#2E1049]"
                     />
                   </div>
                   <textarea
                     rows={9}
                     value={draftMessage}
                     onChange={(e) => setDraftMessage(e.target.value)}
-                    className="w-full px-4 py-3 rounded-2xl bg-white/90 border border-[#F8BFD4] font-handwritten text-2xl text-[#5A293E] leading-relaxed"
+                    className="w-full px-4 py-3 rounded-2xl bg-white border border-[#C084FC] font-handwritten text-2xl text-[#2E1049] leading-relaxed"
                   />
                 </div>
               ) : (
                 <div>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#FFD6E5] pb-3 mb-5">
-                    <h3 className="font-cursive text-4xl sm:text-5xl text-[#6A2B46]">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E9D5FF] pb-3 mb-5">
+                    <h3 className="font-cursive text-4xl sm:text-5xl text-[#2E1049]">
                       {activeLetter.title}
                     </h3>
-                    <span className="font-handwritten text-xl text-[#B35D7F]">
+                    <span className="font-handwritten text-xl text-[#7C3AED]">
                       {activeLetter.date}
                     </span>
                   </div>
 
-                  <p className="font-handwritten text-2xl text-[#9A4769] mb-3">
-                    Dearest {activeLetter.to},
+                  <p className="font-handwritten text-2xl text-[#5B21B6] mb-3">
+                    Anbu Niraindha {activeLetter.to}-ku,
                   </p>
 
-                  <div className="font-handwritten text-2xl sm:text-[26px] text-[#5A293E] leading-[32px] whitespace-pre-line">
+                  <div className="font-handwritten text-2xl sm:text-[26px] text-[#2E1049] leading-[32px] whitespace-pre-line">
                     {activeLetter.message}
                   </div>
 
                   <div className="mt-8 flex items-center justify-between">
-                    <SakuraFlower className="w-8 h-8 opacity-75" />
+                    <SakuraFlower className="w-8 h-8 opacity-80" />
                     <div className="text-right">
-                      <p className="font-handwritten text-2xl text-[#7A3552]">
+                      <p className="font-handwritten text-2xl text-[#4C1D95]">
                         {activeLetter.from}
                       </p>
-                      <Heart className="w-4 h-4 text-[#E98BAF] fill-[#E98BAF] ml-auto mt-1" />
+                      <Heart className="w-4 h-4 text-[#9333EA] fill-[#A855F7] ml-auto mt-1" />
                     </div>
                   </div>
                 </div>
@@ -325,7 +324,7 @@ export function LoveLettersSection({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#491D30]/45 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#0B0315]/75 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={() => setNewModal(false)}
           >
             <motion.div
@@ -333,16 +332,16 @@ export function LoveLettersSection({
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg rounded-[30px] bg-gradient-to-br from-white to-[#FFF0F5] border-2 border-[#F8BFD4] p-6 sm:p-8 shadow-2xl"
+              className="w-full max-w-lg rounded-[30px] bg-gradient-to-br from-[#2B124C] to-[#160829] border-2 border-white/25 p-6 sm:p-8 shadow-2xl text-white"
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-cursive text-4xl text-[#6A2B46]">
-                  Write a New Letter 💌
+                <h3 className="font-cursive text-4xl text-white">
+                  Pudhu Kaditham Ezhudhu 💌
                 </h3>
                 <button
                   type="button"
                   onClick={() => setNewModal(false)}
-                  className="p-2 rounded-full bg-[#FFF0F5] text-[#7A3552] cursor-pointer"
+                  className="p-2 rounded-full bg-white/15 text-white cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -353,23 +352,23 @@ export function LoveLettersSection({
                   type="text"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="Letter Title (e.g. Midnight Gratitude)"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#F8BFD4] text-sm"
+                  placeholder="Kaditham Title (e.g. Nalliravu Nandri)"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#130722]/90 border border-[#A855F7]/45 text-sm text-white placeholder:text-[#9D84C2]"
                 />
                 <div className="grid grid-cols-2 gap-3">
                   <input
                     type="text"
                     value={newTo}
                     onChange={(e) => setNewTo(e.target.value)}
-                    placeholder="To"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#F8BFD4] text-sm"
+                    placeholder="Yaarukku (To)"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#130722]/90 border border-[#A855F7]/45 text-sm text-white placeholder:text-[#9D84C2]"
                   />
                   <input
                     type="text"
                     value={newFrom}
                     onChange={(e) => setNewFrom(e.target.value)}
-                    placeholder="From"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#F8BFD4] text-sm"
+                    placeholder="Yaaritta Irundhu (From)"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#130722]/90 border border-[#A855F7]/45 text-sm text-white placeholder:text-[#9D84C2]"
                   />
                 </div>
                 <textarea
@@ -377,22 +376,22 @@ export function LoveLettersSection({
                   rows={6}
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
-                  placeholder="Pour your favorite memory or message onto the page..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#F8BFD4] font-handwritten text-xl"
+                  placeholder="Manasula irukkuradha azhaga ezhudhungo..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#130722]/90 border border-[#A855F7]/45 font-handwritten text-xl text-white placeholder:text-[#9D84C2]"
                 />
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setNewModal(false)}
-                    className="px-4 py-2 rounded-full bg-white border border-[#F8BFD4] text-xs font-bold text-[#7A3552] cursor-pointer"
+                    className="px-4 py-2 rounded-full bg-white/10 border border-white/25 text-xs font-bold text-white cursor-pointer"
                   >
-                    Cancel
+                    Rathu Pannu
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2 rounded-full bg-[#E98BAF] text-white text-xs font-bold shadow cursor-pointer"
+                    className="px-6 py-2 rounded-full bg-white text-[#3B1768] text-xs font-bold shadow cursor-pointer"
                   >
-                    Seal & Save Envelope 🎀
+                    Seal Panni Save Pannu 🎀
                   </button>
                 </div>
               </form>

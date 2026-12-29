@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Heart, Plus, Sparkles } from "lucide-react";
+import { Heart, Plus, Sparkles } from "lucide-react";
 import {
   MEMORY_CATEGORIES,
   MemoryCategory,
@@ -13,12 +13,10 @@ import { PinkBow, RibbonSectionHeader, SakuraFlower } from "./Decorations";
 export function OurMemoriesSection({
   photos,
   onSelectPhoto,
-  onFilterGalleryCategory,
   onOpenAddForCategory,
 }: {
   photos: PhotoMemory[];
   onSelectPhoto: (photo: PhotoMemory) => void;
-  onFilterGalleryCategory: (category: MemoryCategory) => void;
   onOpenAddForCategory: (category: MemoryCategory) => void;
 }) {
   const [activeCategory, setActiveCategory] =
@@ -33,9 +31,9 @@ export function OurMemoriesSection({
     <section id="memories" className="py-20 px-4 sm:px-6 relative z-20">
       <div className="max-w-6xl mx-auto">
         <RibbonSectionHeader
-          eyebrow="Our Memories"
-          title="Chapters of Our Little World"
-          subtitle="Six curated corners holding every laugh, soft sunset, silly adventure, and quiet pocket of joy."
+          eyebrow="Namma Ninaivugal"
+          title="Namma Kutty Ulagathoda Pakkangal"
+          subtitle="Ovvoru sirippu, azhagana maalaipozhudhu, kurumbu thanam, apram amaithiyana sandhosham ellam inga irukku."
         />
 
         {/* 6 Category Overview Cards Grid */}
@@ -56,12 +54,12 @@ export function OurMemoriesSection({
                 onClick={() => setActiveCategory(cat.id)}
                 className={`group text-left rounded-[26px] p-4 transition-all duration-300 cursor-pointer border-2 ${
                   isSelected
-                    ? "bg-white/95 border-[#E98BAF] shadow-[0_18px_40px_-10px_rgba(233,139,175,0.45)] -translate-y-1"
-                    : "glass-pink border-white/90 hover:border-[#F8BFD4] hover:-translate-y-0.5"
+                    ? "bg-[#3B1768]/95 border-white/75 shadow-[0_18px_44px_-10px_rgba(168,85,247,0.55)] -translate-y-1"
+                    : "glass-pink border-white/20 hover:border-[#C084FC]/60 hover:-translate-y-0.5"
                 }`}
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#FFF0F5] shrink-0 border border-[#FFD6E5] shadow-sm">
+                  <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#1D0B35] shrink-0 border border-white/25 shadow-sm">
                     {cover ? (
                       <img
                         src={cover.src}
@@ -77,21 +75,21 @@ export function OurMemoriesSection({
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0F5] text-[#B35D7F] border border-[#FFD6E5]">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-[#F3E8FF] border border-white/20">
                         <span>{cat.emoji}</span>
                         <span>
-                          {count} {count === 1 ? "memory" : "memories"}
+                          {count} {count === 1 ? "ninaivu" : "ninaivugal"}
                         </span>
                       </span>
                       {isSelected && (
-                        <Heart className="w-4 h-4 text-[#E98BAF] fill-[#E98BAF] shrink-0" />
+                        <Heart className="w-4 h-4 text-white fill-[#C084FC] shrink-0" />
                       )}
                     </div>
 
-                    <h3 className="font-cursive text-3xl text-[#6A2B46] mt-1.5 leading-tight truncate">
-                      {cat.id}
+                    <h3 className="font-cursive text-3xl text-white mt-1.5 leading-tight truncate">
+                      {cat.label}
                     </h3>
-                    <p className="text-xs text-[#8B556B] line-clamp-2 mt-0.5">
+                    <p className="text-xs text-[#D8C5F2] line-clamp-2 mt-0.5">
                       {cat.subtitle}
                     </p>
                   </div>
@@ -109,7 +107,7 @@ export function OurMemoriesSection({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35 }}
-            className={`rounded-[34px] p-6 sm:p-9 bg-gradient-to-br ${activeMeta.accent} border-2 border-white shadow-[0_20px_50px_-15px_rgba(233,139,175,0.35)] relative overflow-hidden`}
+            className={`rounded-[34px] p-6 sm:p-9 bg-gradient-to-br ${activeMeta.accent} border-2 border-white/25 shadow-[0_24px_60px_-15px_rgba(7,2,16,0.8)] relative overflow-hidden`}
           >
             <div className="absolute -top-8 -right-8 opacity-20 pointer-events-none">
               <SakuraFlower className="w-36 h-36" />
@@ -117,14 +115,14 @@ export function OurMemoriesSection({
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7 relative z-10">
               <div>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-[#F8BFD4] text-xs font-bold text-[#9A4769] mb-2">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-[#F3E8FF] mb-2">
                   <PinkBow className="w-5 h-4" />
-                  <span>{activeMeta.emoji} Collection Spotlight</span>
+                  <span>{activeMeta.emoji} Special Thoguppu</span>
                 </div>
-                <h3 className="font-cursive text-4xl sm:text-5xl text-[#6A2B46]">
-                  {activeMeta.id}
+                <h3 className="font-cursive text-4xl sm:text-5xl text-white">
+                  {activeMeta.label}
                 </h3>
-                <p className="font-handwritten text-2xl text-[#8B556B] mt-1">
+                <p className="font-handwritten text-2xl text-[#E9D5FF] mt-1">
                   “{activeMeta.quote}”
                 </p>
               </div>
@@ -133,35 +131,27 @@ export function OurMemoriesSection({
                 <button
                   type="button"
                   onClick={() => onOpenAddForCategory(activeCategory)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#7A3552] font-bold text-xs sm:text-sm border border-[#F8BFD4] shadow-sm hover:bg-[#FFF0F5] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#3B1768] font-bold text-xs sm:text-sm shadow-sm hover:bg-[#F3E8FF] transition-all cursor-pointer"
                 >
-                  <Plus className="w-4 h-4 text-[#E98BAF]" />
-                  Add to {activeCategory}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onFilterGalleryCategory(activeCategory)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E98BAF] text-white font-bold text-xs sm:text-sm shadow-md hover:bg-[#df7ca3] transition-all cursor-pointer"
-                >
-                  <span>View in Gallery</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <Plus className="w-4 h-4 text-[#9333EA]" />
+                  {activeMeta.label}-la Seru
                 </button>
               </div>
             </div>
 
             {categoryPhotos.length === 0 ? (
-              <div className="bg-white/75 rounded-3xl p-10 text-center border border-[#FFD6E5]">
-                <Sparkles className="w-8 h-8 text-[#E98BAF] mx-auto mb-3" />
-                <p className="font-handwritten text-2xl text-[#6A2B46]">
-                  No memories tucked into {activeCategory} yet!
+              <div className="bg-[#160829]/75 rounded-3xl p-10 text-center border border-white/20">
+                <Sparkles className="w-8 h-8 text-[#C084FC] mx-auto mb-3" />
+                <p className="font-handwritten text-2xl text-white">
+                  {activeMeta.label}-la innum memories serkala!
                 </p>
                 <button
                   type="button"
                   onClick={() => onOpenAddForCategory(activeCategory)}
-                  className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E98BAF] text-white text-sm font-bold cursor-pointer"
+                  className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#9333EA] text-white text-sm font-bold cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
-                  Add First Memory
+                  Mudhal Ninaivu Seru
                 </button>
               </div>
             ) : (
@@ -176,28 +166,28 @@ export function OurMemoriesSection({
                     className="polaroid-frame cursor-pointer group"
                   >
                     <div className="washi-tape h-4 w-16 mx-auto -mt-5 mb-2 rounded-sm" />
-                    <div className="aspect-[4/3] rounded-xl overflow-hidden bg-[#FFF0F5] relative">
+                    <div className="aspect-[4/3] rounded-xl overflow-hidden bg-[#F3E8FF] relative">
                       <img
                         src={photo.src}
                         alt={photo.title}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       {photo.isFavorite && (
-                        <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center shadow">
-                          <Heart className="w-4 h-4 text-[#E98BAF] fill-[#E98BAF]" />
+                        <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 flex items-center justify-center shadow">
+                          <Heart className="w-4 h-4 text-[#9333EA] fill-[#A855F7]" />
                         </span>
                       )}
                     </div>
                     <div className="mt-3 px-1">
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="font-handwritten text-2xl text-[#6A2B46] truncate">
+                        <h4 className="font-handwritten text-2xl text-[#3B1768] truncate">
                           {photo.title}
                         </h4>
-                        <span className="text-[11px] font-bold text-[#B35D7F] shrink-0">
+                        <span className="text-[11px] font-bold text-[#7C3AED] shrink-0">
                           {photo.date}
                         </span>
                       </div>
-                      <p className="text-xs text-[#8B556B] mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#5E3E80] mt-1 line-clamp-2 leading-relaxed">
                         {photo.caption}
                       </p>
                     </div>

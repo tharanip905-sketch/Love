@@ -34,13 +34,13 @@ export function WelcomeHero({
       id="welcome"
       className="relative min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 overflow-hidden"
     >
-      {/* Dreamy pastel glow blobs */}
+      {/* Dreamy dark purple & amethyst glow blobs */}
       <div
-        className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#FFD6E5]/60 blur-3xl pointer-events-none"
+        className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#7C3AED]/30 blur-3xl pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#F8BFD4]/45 blur-3xl pointer-events-none"
+        className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#A855F7]/25 blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
@@ -59,10 +59,10 @@ export function WelcomeHero({
             className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-pink mb-6"
           >
             <PinkBow className="w-6 h-4" />
-            <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#A04E70]">
-              Our Digital Pink Scrapbook
+            <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#F3E8FF]">
+              Ulagathulaye Best Person-ku 💜
             </span>
-            <Heart className="w-3.5 h-3.5 text-[#E98BAF] fill-[#E98BAF]" />
+            <Heart className="w-3.5 h-3.5 text-[#E9D5FF] fill-[#E9D5FF]" />
           </motion.div>
 
           <div className="relative inline-block">
@@ -74,8 +74,8 @@ export function WelcomeHero({
               <ButterflySvg className="w-11 h-11" />
             </motion.div>
 
-            <h1 className="font-cursive text-5xl sm:text-6xl md:text-7xl text-[#6A2B46] leading-[1.12] drop-shadow-[0_4px_18px_rgba(248,191,212,0.55)]">
-              Welcome to My Little World 🎀
+            <h1 className="font-cursive text-5xl sm:text-6xl md:text-7xl text-white leading-[1.12] drop-shadow-[0_4px_22px_rgba(168,85,247,0.65)]">
+              Happiest Birthday Healer 🎀
             </h1>
           </div>
 
@@ -83,18 +83,18 @@ export function WelcomeHero({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.7 }}
-            className="mt-5 text-lg sm:text-xl text-[#7D445B] font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed"
+            className="mt-5 text-lg sm:text-xl text-[#F3E8FF] font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed"
           >
-            A little place filled with beautiful memories.
+            Alagana ninaivugal niraindha oru kutty ulagam — innaikum eppovum unna kondadrom, Healer. 💜
           </motion.p>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.42, duration: 0.7 }}
-            className="mt-3 text-sm sm:text-base text-[#996077] max-w-lg mx-auto lg:mx-0 leading-relaxed"
+            className="mt-3 text-sm sm:text-base text-[#D2BFEF] max-w-lg mx-auto lg:mx-0 leading-relaxed"
           >
-            Pressed petals, sunlit Polaroids, whispered promises, and cozy days wrapped gently in pastel pink ribbons.
+            Pookkal, Polaroid photos, manasuku nerukkamaana vaarthaigal, apram dark purple &amp; white ribbons-la katti vecha iniya naatkal.
           </motion.p>
 
           <motion.div
@@ -106,19 +106,19 @@ export function WelcomeHero({
             <button
               type="button"
               onClick={onExplore}
-              className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[#E98BAF] via-[#F2A6C3] to-[#E98BAF] bg-[length:200%_auto] hover:bg-right text-white font-bold text-base shadow-[0_14px_30px_-6px_rgba(233,139,175,0.65)] hover:shadow-[0_18px_36px_-4px_rgba(233,139,175,0.8)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer"
+              className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#7C3AED] bg-[length:200%_auto] hover:bg-right text-white font-bold text-base border border-white/25 shadow-[0_14px_34px_-6px_rgba(168,85,247,0.65)] hover:shadow-[0_18px_40px_-4px_rgba(192,132,252,0.8)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 transition-transform group-hover:rotate-12" />
-              <span>Explore Our Memories</span>
+              <span>Namma Ninaivugalai Paaru</span>
               <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-1" />
             </button>
 
             <a
-              href="#gallery"
-              className="inline-flex items-center gap-2 px-6 py-4 rounded-full glass-pink text-[#7A3552] font-bold text-sm hover:bg-white/95 hover:-translate-y-0.5 transition-all"
+              href="#birthday"
+              className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white text-[#3F1F61] font-bold text-sm shadow-lg hover:bg-[#F3E8FF] hover:-translate-y-0.5 transition-all"
             >
-              <Heart className="w-4 h-4 text-[#E98BAF] fill-[#FFD6E5]" />
-              Open Photo Gallery
+              <Heart className="w-4 h-4 text-[#9333EA] fill-[#E9D5FF]" />
+              Birthday Wishes 🎂
             </a>
           </motion.div>
 
@@ -127,19 +127,19 @@ export function WelcomeHero({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.72 }}
-            className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-xs font-semibold text-[#8B556B]"
+            className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-xs font-semibold text-[#D8C5F2]"
           >
             <span className="inline-flex items-center gap-1.5">
               <SakuraFlower className="w-4 h-4" />
-              6 Curated Chapters
+              6 Special Pakkangal
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Heart className="w-3.5 h-3.5 text-[#E98BAF] fill-[#E98BAF]" />
+              <Heart className="w-3.5 h-3.5 text-[#C084FC] fill-[#C084FC]" />
               {featuredPhotos.length} Saved Polaroids
             </span>
             <span className="inline-flex items-center gap-1.5">
               <PinkBow className="w-5 h-4" />
-              Forever Keepsakes
+              Endrum Pokkisham
             </span>
           </motion.div>
         </motion.div>
@@ -151,8 +151,8 @@ export function WelcomeHero({
           transition={{ duration: 0.9, delay: 0.25 }}
           className="lg:col-span-6 relative h-[430px] sm:h-[490px] flex items-center justify-center"
         >
-          {/* Glassmorphic halo backdrop */}
-          <div className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-white/55 border-2 border-white/80 shadow-[0_20px_60px_rgba(233,139,175,0.28)] backdrop-blur-md" />
+          {/* Dark purple glassmorphic halo backdrop */}
+          <div className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#3B1768]/55 border-2 border-[#E9D5FF]/30 shadow-[0_20px_70px_rgba(168,85,247,0.38)] backdrop-blur-md" />
 
           {/* Floating butterflies and hearts */}
           <motion.div
@@ -168,7 +168,7 @@ export function WelcomeHero({
             transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
             className="absolute bottom-8 right-6 sm:right-10 z-30"
           >
-            <Heart className="w-9 h-9 text-[#E98BAF] fill-[#FFD6E5] drop-shadow-md" />
+            <Heart className="w-9 h-9 text-[#E9D5FF] fill-[#A855F7] drop-shadow-md" />
           </motion.div>
 
           {/* Left back Polaroid */}
@@ -178,14 +178,14 @@ export function WelcomeHero({
             className="polaroid-frame w-44 sm:w-52 absolute left-2 sm:left-8 top-10 -rotate-12 z-10"
           >
             <div className="washi-tape h-4 w-16 rounded-sm mx-auto -mt-5 mb-2 rotate-3" />
-            <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#FFF0F5]">
+            <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#F3E8FF]">
               <img
                 src={previewB.src}
                 alt={previewB.title}
                 className="w-full h-full object-cover"
               />
             </div>
-            <p className="font-handwritten text-lg text-[#6A2B46] text-center mt-2 truncate">
+            <p className="font-handwritten text-lg text-[#3B1768] text-center mt-2 truncate">
               {previewB.title}
             </p>
           </motion.div>
@@ -197,14 +197,14 @@ export function WelcomeHero({
             className="polaroid-frame w-44 sm:w-52 absolute right-2 sm:right-8 bottom-8 rotate-12 z-10"
           >
             <div className="washi-tape h-4 w-16 rounded-sm mx-auto -mt-5 mb-2 -rotate-2" />
-            <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#FFF0F5]">
+            <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#F3E8FF]">
               <img
                 src={previewC.src}
                 alt={previewC.title}
                 className="w-full h-full object-cover"
               />
             </div>
-            <p className="font-handwritten text-lg text-[#6A2B46] text-center mt-2 truncate">
+            <p className="font-handwritten text-lg text-[#3B1768] text-center mt-2 truncate">
               {previewC.title}
             </p>
           </motion.div>
@@ -217,7 +217,7 @@ export function WelcomeHero({
             <div className="flex justify-center -mt-6 mb-1.5">
               <PinkBow className="w-12 h-8 drop-shadow-sm" />
             </div>
-            <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#FFF0F5]">
+            <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#F3E8FF]">
               <img
                 src={previewA.src}
                 alt={previewA.title}
@@ -225,10 +225,10 @@ export function WelcomeHero({
               />
             </div>
             <div className="mt-3 text-center">
-              <p className="font-handwritten text-2xl text-[#6A2B46] leading-tight">
+              <p className="font-handwritten text-2xl text-[#3B1768] leading-tight">
                 {previewA.title}
               </p>
-              <p className="text-[11px] font-semibold text-[#B35D7F] tracking-wide mt-0.5">
+              <p className="text-[11px] font-semibold text-[#7C3AED] tracking-wide mt-0.5">
                 {previewA.date} 💗
               </p>
             </div>

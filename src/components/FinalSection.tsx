@@ -12,7 +12,7 @@ export function FinalSection({ onRelive }: { onRelive: () => void }) {
       particleCount: 65,
       spread: 90,
       origin: { y: 0.7 },
-      colors: ["#FFD6E5", "#F8BFD4", "#E98BAF", "#FFFFFF"],
+      colors: ["#7C3AED", "#A855F7", "#D8B4FE", "#FFFFFF"],
     });
     onRelive();
   };
@@ -25,38 +25,38 @@ export function FinalSection({ onRelive }: { onRelive: () => void }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7 }}
-          className="rounded-[40px] bg-gradient-to-br from-white/90 via-[#FFF0F5]/95 to-[#FFD6E5]/85 border-2 border-white shadow-[0_24px_60px_-15px_rgba(233,139,175,0.45)] p-8 sm:p-14 text-center relative"
+          className="rounded-[40px] bg-gradient-to-br from-[#34145D]/95 via-[#240D42]/95 to-[#160829]/95 border-2 border-white/25 shadow-[0_24px_70px_-15px_rgba(7,2,16,0.85)] p-8 sm:p-14 text-center relative"
         >
           <div className="flex items-center justify-center gap-4 mb-5">
-            <SakuraFlower className="w-8 h-8 opacity-80" />
+            <SakuraFlower className="w-8 h-8 opacity-90" />
             <PinkBow className="w-12 h-9" />
             <ButterflySvg className="w-9 h-9" />
           </div>
 
-          <h2 className="font-cursive text-4xl sm:text-6xl text-[#6A2B46] leading-snug">
-            Life is made of little moments, and these memories make it beautiful. 💗
+          <h2 className="font-cursive text-4xl sm:text-6xl text-white leading-snug drop-shadow-[0_4px_18px_rgba(168,85,247,0.5)]">
+            Vaazhkai chinna chinna nimishangalaal aanadhu, indha ninaivugal dhan adhai azhagakkudhu. 💗
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-[#8B556B] max-w-lg mx-auto">
-            Thank you for wandering through every Polaroid, timeline ribbon, and handwritten note inside My Little World.
+          <p className="mt-4 text-sm sm:text-base text-[#D8C5F2] max-w-lg mx-auto">
+            Healer-kkaga uruvaakkiya ovvoru Polaroid, birthday wish, matrum kaiyeluthu kadithathaiyum paathadhuku romba nandri.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <button
               type="button"
               onClick={handleReliveClick}
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#E98BAF] via-[#F2A6C3] to-[#E98BAF] text-white font-bold text-base shadow-[0_14px_30px_-6px_rgba(233,139,175,0.7)] hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-white text-[#3B1768] font-bold text-base shadow-[0_14px_34px_-6px_rgba(192,132,252,0.55)] hover:bg-[#F3E8FF] hover:-translate-y-0.5 transition-all cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" />
-              <span>Relive Every Memory</span>
-              <Sparkles className="w-4 h-4" />
+              <RotateCcw className="w-4 h-4 text-[#7C3AED]" />
+              <span>Ellaa Ninaivaiyum Meendum Paaru</span>
+              <Sparkles className="w-4 h-4 text-[#9333EA]" />
             </button>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-[#F8BFD4]/50 flex items-center justify-center gap-2 text-xs font-semibold text-[#9A5B74]">
-            <span>Crafted with</span>
-            <Heart className="w-3.5 h-3.5 text-[#E98BAF] fill-[#E98BAF]" />
-            <span>in pastel pink & white · Saved persistently in your browser</span>
+          <div className="mt-10 pt-6 border-t border-white/15 flex items-center justify-center gap-2 text-xs font-semibold text-[#D8C5F2]">
+            <span>Dark purple &amp; white-la</span>
+            <Heart className="w-3.5 h-3.5 text-[#C084FC] fill-[#C084FC]" />
+            <span>anbudan seydhadhu · Browser-la safe-aa save aagirukku</span>
           </div>
         </motion.div>
       </div>

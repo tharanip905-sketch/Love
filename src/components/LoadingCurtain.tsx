@@ -12,7 +12,7 @@ export function LoadingCurtain({ isVisible }: { isVisible: boolean }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.03 }}
           transition={{ duration: 0.7, ease: "easeInOut" }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#FFF0F5] via-[#FFFFFF] to-[#FFD6E5] px-6"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#10051D] via-[#220D3E] to-[#34145D] px-6"
         >
           <div className="relative flex flex-col items-center text-center">
             <motion.div
@@ -20,7 +20,7 @@ export function LoadingCurtain({ isVisible }: { isVisible: boolean }) {
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
               className="mb-4 relative"
             >
-              <PinkBow className="w-24 h-16 drop-shadow-[0_8px_16px_rgba(233,139,175,0.45)]" />
+              <PinkBow className="w-24 h-16 drop-shadow-[0_8px_20px_rgba(168,85,247,0.55)]" />
               <motion.div
                 animate={{ x: [0, 8, 0], y: [0, -8, 0] }}
                 transition={{ duration: 1.8, repeat: Infinity }}
@@ -41,20 +41,20 @@ export function LoadingCurtain({ isVisible }: { isVisible: boolean }) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
-              className="font-cursive text-5xl sm:text-6xl text-[#7A3552] mb-2"
+              className="font-cursive text-5xl sm:text-6xl text-white mb-2 drop-shadow-[0_4px_18px_rgba(192,132,252,0.5)]"
             >
-              My Little World
+              Happiest Birthday Healer
             </motion.h2>
-            <p className="text-sm text-[#8B556B] tracking-wide font-medium mb-6">
-              Opening your pastel memory scrapbook... 🎀
+            <p className="text-sm text-[#E9D5FF] tracking-wide font-medium mb-6">
+              Unnoda birthday memory scrapbook open aagudhu... 🎂
             </p>
 
-            <div className="w-56 h-2 rounded-full bg-white/80 border border-[#F8BFD4] overflow-hidden shadow-inner">
+            <div className="w-56 h-2 rounded-full bg-[#190930] border border-[#C084FC]/50 overflow-hidden shadow-inner">
               <motion.div
                 initial={{ width: "0%" }}
                 animate={{ width: "100%" }}
                 transition={{ duration: 1.15, ease: "easeInOut" }}
-                className="h-full rounded-full bg-gradient-to-r from-[#FFD6E5] via-[#E98BAF] to-[#F8BFD4]"
+                className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] via-[#C084FC] to-[#FFFFFF]"
               />
             </div>
           </div>
